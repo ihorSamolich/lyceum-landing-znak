@@ -22,7 +22,30 @@
 
 /* ---------- сцена */
 .shkola{position:relative;width:100%;aspect-ratio:980/590;container-type:inline-size;pointer-events:none}
-.stage{position:absolute;left:50%;top:0;width:980px;height:590px;margin-left:-490px;transform-origin:50% 0;transform:scale(tan(atan2(100cqw,980px)));perspective:2600px;perspective-origin:50% 30%}
+.stage{position:absolute;left:50%;top:0;width:980px;height:590px;margin-left:-490px;transform-origin:50% 0;transform:scale(var(--s));perspective:2600px;perspective-origin:50% 30%}
+/* масштаб = ширина .shkola / 980, готовими числами: тригонометрію в CSS Safari рахує неправильно */
+.stage{--s:.3}
+@container (min-width:300px){.stage{--s:.306}}@container (min-width:310px){.stage{--s:.316}}@container (min-width:320px){.stage{--s:.326}}@container (min-width:330px){.stage{--s:.336}}
+@container (min-width:340px){.stage{--s:.346}}@container (min-width:350px){.stage{--s:.357}}@container (min-width:360px){.stage{--s:.367}}@container (min-width:370px){.stage{--s:.377}}
+@container (min-width:380px){.stage{--s:.387}}@container (min-width:390px){.stage{--s:.397}}@container (min-width:400px){.stage{--s:.408}}@container (min-width:410px){.stage{--s:.418}}
+@container (min-width:420px){.stage{--s:.428}}@container (min-width:430px){.stage{--s:.438}}@container (min-width:440px){.stage{--s:.448}}@container (min-width:450px){.stage{--s:.459}}
+@container (min-width:460px){.stage{--s:.469}}@container (min-width:470px){.stage{--s:.479}}@container (min-width:480px){.stage{--s:.489}}@container (min-width:490px){.stage{--s:.500}}
+@container (min-width:500px){.stage{--s:.510}}@container (min-width:510px){.stage{--s:.520}}@container (min-width:520px){.stage{--s:.530}}@container (min-width:530px){.stage{--s:.540}}
+@container (min-width:540px){.stage{--s:.551}}@container (min-width:550px){.stage{--s:.561}}@container (min-width:560px){.stage{--s:.571}}@container (min-width:570px){.stage{--s:.581}}
+@container (min-width:580px){.stage{--s:.591}}@container (min-width:590px){.stage{--s:.602}}@container (min-width:600px){.stage{--s:.612}}@container (min-width:610px){.stage{--s:.622}}
+@container (min-width:620px){.stage{--s:.632}}@container (min-width:630px){.stage{--s:.642}}@container (min-width:640px){.stage{--s:.653}}@container (min-width:650px){.stage{--s:.663}}
+@container (min-width:660px){.stage{--s:.673}}@container (min-width:670px){.stage{--s:.683}}@container (min-width:680px){.stage{--s:.693}}@container (min-width:690px){.stage{--s:.704}}
+@container (min-width:700px){.stage{--s:.714}}@container (min-width:710px){.stage{--s:.724}}@container (min-width:720px){.stage{--s:.734}}@container (min-width:730px){.stage{--s:.744}}
+@container (min-width:740px){.stage{--s:.755}}@container (min-width:750px){.stage{--s:.765}}@container (min-width:760px){.stage{--s:.775}}@container (min-width:770px){.stage{--s:.785}}
+@container (min-width:780px){.stage{--s:.795}}@container (min-width:790px){.stage{--s:.806}}@container (min-width:800px){.stage{--s:.816}}@container (min-width:810px){.stage{--s:.826}}
+@container (min-width:820px){.stage{--s:.836}}@container (min-width:830px){.stage{--s:.846}}@container (min-width:840px){.stage{--s:.857}}@container (min-width:850px){.stage{--s:.867}}
+@container (min-width:860px){.stage{--s:.877}}@container (min-width:870px){.stage{--s:.887}}@container (min-width:880px){.stage{--s:.897}}@container (min-width:890px){.stage{--s:.908}}
+@container (min-width:900px){.stage{--s:.918}}@container (min-width:910px){.stage{--s:.928}}@container (min-width:920px){.stage{--s:.938}}@container (min-width:930px){.stage{--s:.948}}
+@container (min-width:940px){.stage{--s:.959}}@container (min-width:950px){.stage{--s:.969}}@container (min-width:960px){.stage{--s:.979}}@container (min-width:970px){.stage{--s:.989}}
+@container (min-width:980px){.stage{--s:1.000}}@container (min-width:990px){.stage{--s:1.010}}@container (min-width:1000px){.stage{--s:1.020}}@container (min-width:1010px){.stage{--s:1.030}}
+@container (min-width:1020px){.stage{--s:1.040}}@container (min-width:1030px){.stage{--s:1.051}}@container (min-width:1040px){.stage{--s:1.061}}@container (min-width:1050px){.stage{--s:1.071}}
+@container (min-width:1060px){.stage{--s:1.081}}@container (min-width:1070px){.stage{--s:1.091}}@container (min-width:1080px){.stage{--s:1.102}}@container (min-width:1090px){.stage{--s:1.112}}
+@container (min-width:1100px){.stage{--s:1.122}}@container (min-width:1110px){.stage{--s:1.132}}@container (min-width:1120px){.stage{--s:1.142}}
 .cam,.turn,.sway3,.world,.p{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
 .cam{left:490px;top:372px;transform:rotateX(-21deg)}
 .turn{transform:rotateY(-23deg);transition:transform .9s cubic-bezier(.45,0,.2,1)}
@@ -155,7 +178,6 @@
   .hero{padding-bottom:40px}
   .hero h1{padding-block:8px 0;font-size:10.7vw}
   .shkola{aspect-ratio:980/760}
-  .stage{transform:scale(calc(1.3 * tan(atan2(100cqw,980px))))}
   .steps4{grid-template-columns:repeat(2,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -197,6 +219,6 @@ path.f0{stroke:color-mix(in srgb,var(--c) 84%,white)}path.f1{stroke:color-mix(in
 
 /* телефон: будівля по центру в обох поворотах, обидва крила в межах екрана */
 @media (max-width:600px){
-  .stage{transform:scale(calc(1.19 * tan(atan2(100cqw,980px))));translate:-8vw 0;transition:translate .9s cubic-bezier(.45,0,.2,1)}
+  .stage{transform:scale(calc(var(--s) * 1.19));translate:-8vw 0;transition:translate .9s cubic-bezier(.45,0,.2,1)}
   .hero:has(#h9:checked) .stage{translate:8vw 0}
 }
